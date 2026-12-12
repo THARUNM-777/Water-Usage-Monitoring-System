@@ -1,0 +1,45 @@
+/**
+ * @fileoverview Global Tailwind directives and AquaTrack water animation styles.
+ * Owner: Member 2 — Dashboard and Frontend Developer
+ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+}
+
+.page-transition {
+  animation: fadeIn 0.25s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tank-wave {
+  animation: tankWave 4.5s linear infinite;
+}
+
+.tank-wave-slow {
+  animation: tankWave 7s linear infinite reverse;
+}
+
+@keyframes tankWave {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
