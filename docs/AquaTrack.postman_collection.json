@@ -1,0 +1,150 @@
+{
+  "info": {
+    "name": "AquaTrack — Water Usage Monitoring API",
+    "_postman_id": "a9c2d4e8-5f12-4c99-b110-aquatrack0001",
+    "description": "Complete Postman collection covering all 20 AquaTrack REST API endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3001/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Health & Dashboard (Member 1)",
+      "item": [
+        {
+          "name": "GET Health",
+          "request": { "method": "GET", "url": "{{baseUrl}}/health" }
+        },
+        {
+          "name": "GET Dashboard Summary",
+          "request": { "method": "GET", "url": "{{baseUrl}}/dashboard" }
+        }
+      ]
+    },
+    {
+      "name": "2. Usage Records (Member 3)",
+      "item": [
+        {
+          "name": "GET Usage Records",
+          "request": { "method": "GET", "url": "{{baseUrl}}/usage?category=All" }
+        },
+        {
+          "name": "POST Create Usage Record",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Postman Kitchen Test\",\n  \"category\": \"Kitchen\",\n  \"amount_litres\": 35,\n  \"notes\": \"API test\"\n}"
+            },
+            "url": "{{baseUrl}}/usage"
+          }
+        },
+        {
+          "name": "PUT Update Usage Record",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount_litres\": 40\n}"
+            },
+            "url": "{{baseUrl}}/usage/1"
+          }
+        },
+        {
+          "name": "DELETE Usage Record",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/usage/1" }
+        }
+      ]
+    },
+    {
+      "name": "3. Sensors & Simulation (Member 3)",
+      "item": [
+        {
+          "name": "GET Latest Sensor",
+          "request": { "method": "GET", "url": "{{baseUrl}}/sensors/latest" }
+        },
+        {
+          "name": "GET Sensor History",
+          "request": { "method": "GET", "url": "{{baseUrl}}/sensors/history?limit=20" }
+        },
+        {
+          "name": "POST Start Simulation",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"leakMode\": false\n}" },
+            "url": "{{baseUrl}}/simulation/start"
+          }
+        },
+        {
+          "name": "POST Stop Simulation",
+          "request": { "method": "POST", "url": "{{baseUrl}}/simulation/stop" }
+        },
+        {
+          "name": "POST Reset Simulation",
+          "request": { "method": "POST", "url": "{{baseUrl}}/simulation/reset" }
+        }
+      ]
+    },
+    {
+      "name": "4. Analytics & CSV Export (Member 4)",
+      "item": [
+        {
+          "name": "GET Daily Analytics",
+          "request": { "method": "GET", "url": "{{baseUrl}}/analytics/daily?days=14" }
+        },
+        {
+          "name": "GET Weekly Analytics",
+          "request": { "method": "GET", "url": "{{baseUrl}}/analytics/weekly?weeks=8" }
+        },
+        {
+          "name": "GET Monthly Analytics",
+          "request": { "method": "GET", "url": "{{baseUrl}}/analytics/monthly?months=6" }
+        },
+        {
+          "name": "GET Category Breakdown",
+          "request": { "method": "GET", "url": "{{baseUrl}}/analytics/categories" }
+        },
+        {
+          "name": "GET Export CSV",
+          "request": { "method": "GET", "url": "{{baseUrl}}/analytics/export" }
+        }
+      ]
+    },
+    {
+      "name": "5. Alerts & Settings (Member 5)",
+      "item": [
+        {
+          "name": "GET Alerts",
+          "request": { "method": "GET", "url": "{{baseUrl}}/alerts?status=all" }
+        },
+        {
+          "name": "PATCH Mark Alert Read",
+          "request": { "method": "PATCH", "url": "{{baseUrl}}/alerts/1/read" }
+        },
+        {
+          "name": "GET Settings",
+          "request": { "method": "GET", "url": "{{baseUrl}}/settings" }
+        },
+        {
+          "name": "PUT Update Settings",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"daily_limit\": 500,\n  \"tank_capacity\": 2000,\n  \"low_water_threshold\": 20,\n  \"high_flow_threshold\": 25,\n  \"simulation_interval_ms\": 2000,\n  \"theme\": \"light\"\n}"
+            },
+            "url": "{{baseUrl}}/settings"
+          }
+        }
+      ]
+    }
+  ]
+}

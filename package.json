@@ -1,0 +1,21 @@
+{
+  "name": "aquatrack-water-monitoring",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AquaTrack — Full-Stack Water Usage Monitoring System (Academic Mini-Project)",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c blue,cyan \"npm run dev --workspace=server\" \"npm run dev --workspace=client\"",
+    "dev:server": "npm run dev --workspace=server",
+    "dev:client": "npm run dev --workspace=client",
+    "build": "npm run build --workspace=client",
+    "start": "npm run start --workspace=server",
+    "test": "npm test --workspace=server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
