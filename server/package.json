@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "description": "Express + SQLite + Socket.IO backend for AquaTrack",
+  "engines": {
+    "node": ">=24.0.0 <25.0.0"
+  },
   "main": "src/server.js",
   "scripts": {
     "dev": "node --watch src/server.js",

@@ -4,6 +4,7 @@
  */
 const express = require('express');
 const { queryOne } = require('../database/db');
+const { getAdminApiKey, isProduction } = require('../config/env');
 
 const router = express.Router();
 
@@ -20,6 +21,7 @@ router.get('/', (req, res, next) => {
         status: 'ok',
         service: 'AquaTrack API',
         database: dbCheck && dbCheck.ok === 1 ? 'connected' : 'error',
+        adminProtectionEnabled: Boolean(getAdminApiKey() || isProduction()),
         uptimeSeconds: Math.floor(process.uptime()),
         timestamp: new Date().toISOString(),
       },

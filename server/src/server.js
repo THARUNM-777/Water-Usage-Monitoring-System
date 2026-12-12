@@ -4,7 +4,7 @@
  */
 const http = require('node:http');
 const { Server } = require('socket.io');
-const { PORT, CLIENT_ORIGIN, SIMULATION_AUTO_START } = require('./config/env');
+const { PORT, HOST, corsOriginValidator, SIMULATION_AUTO_START } = require('./config/env');
 const { initializeDatabase } = require('./database/schema');
 const { closeDb } = require('./database/db');
 const { createApp } = require('./app');
@@ -19,7 +19,7 @@ function startServer() {
 
   const io = new Server(server, {
     cors: {
-      origin: [CLIENT_ORIGIN, 'http://localhost:5173', 'http://127.0.0.1:5173'],
+      origin: corsOriginValidator,
       methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
     },
   });
@@ -33,8 +33,8 @@ function startServer() {
     sensorSimulator.start();
   }
 
-  server.listen(PORT, () => {
-    console.log(`[AquaTrack API] Listening on http://localhost:${PORT}`);
+  server.listen(PORT, HOST, () => {
+    console.log(`[AquaTrack API] Listening on http://${HOST}:${PORT}`);
   });
 
   let isShuttingDown = false;

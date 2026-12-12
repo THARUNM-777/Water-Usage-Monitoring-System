@@ -4,6 +4,7 @@
  */
 const express = require('express');
 const sensorSimulator = require('../services/sensorSimulator');
+const { requireAdminKey } = require('../middleware/security');
 
 const router = express.Router();
 
@@ -58,7 +59,7 @@ router.post('/simulation/stop', (req, res, next) => {
   }
 });
 
-router.post('/simulation/reset', (req, res, next) => {
+router.post('/simulation/reset', requireAdminKey, (req, res, next) => {
   try {
     const status = sensorSimulator.reset();
     res.json({

@@ -21,6 +21,7 @@ export function Layout() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [backendOnline, setBackendOnline] = useState(true);
   const [unreadAlerts, setUnreadAlerts] = useState(0);
+  const [adminProtectionEnabled, setAdminProtectionEnabled] = useState(false);
   const location = useLocation();
 
   const pageTitle = ROUTE_TITLES[location.pathname] || 'AquaTrack';
@@ -29,10 +30,11 @@ export function Layout() {
     let active = true;
     const checkStatus = async () => {
       try {
-        await apiRequest('/api/health');
+        const healthRes = await apiRequest('/api/health');
         const alertsRes = await apiRequest('/api/alerts?status=unread');
         if (active) {
           setBackendOnline(true);
+          setAdminProtectionEnabled(Boolean(healthRes?.data?.adminProtectionEnabled));
           setUnreadAlerts(alertsRes?.data?.unreadCount || 0);
         }
       } catch {
@@ -62,6 +64,7 @@ export function Layout() {
           onOpenMenu={() => setDrawerOpen(true)}
           backendOnline={backendOnline}
           unreadAlerts={unreadAlerts}
+          adminProtectionEnabled={adminProtectionEnabled}
         />
 
         <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8">

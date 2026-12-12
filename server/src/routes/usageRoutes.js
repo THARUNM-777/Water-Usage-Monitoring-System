@@ -10,6 +10,7 @@ const {
   deleteUsageRecord,
 } = require('../services/usageService');
 const { parsePositiveIntId } = require('../middleware/validateRequest');
+const { requireAdminKey } = require('../middleware/security');
 
 const router = express.Router();
 
@@ -58,7 +59,7 @@ router.put('/:id', (req, res, next) => {
   }
 });
 
-router.delete('/:id', (req, res, next) => {
+router.delete('/:id', requireAdminKey, (req, res, next) => {
   try {
     const id = parsePositiveIntId(req.params.id, 'usage record ID');
     const deleted = deleteUsageRecord(id);

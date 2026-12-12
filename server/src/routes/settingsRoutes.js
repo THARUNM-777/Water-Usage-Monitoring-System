@@ -4,6 +4,7 @@
  */
 const express = require('express');
 const { getSettings, updateSettings } = require('../services/settingsService');
+const { requireAdminKey } = require('../middleware/security');
 
 const router = express.Router();
 
@@ -16,7 +17,7 @@ router.get('/', (req, res, next) => {
   }
 });
 
-router.put('/', (req, res, next) => {
+router.put('/', requireAdminKey, (req, res, next) => {
   try {
     const updated = updateSettings(req.body);
     res.json({ success: true, data: updated, message: 'Settings updated successfully' });
